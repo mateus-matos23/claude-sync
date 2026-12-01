@@ -26,6 +26,7 @@ Entreviste o usuário até chegarem a um entendimento comum. Trate o assunto com
 - Fatos são trabalho seu, nunca do usuário: o que o código, o `AGENTS.md`, os `docs/`, a spec e as skills do projeto dizem. Busque com LSP, Read e Grep; só use um subagente `Explore` (um por vez) para varreduras amplas. Enquanto ele roda, pergunte o resto da fronteira e segure só o que depende do resultado.
 - Decisões são do usuário. Priorize as que mudam contrato, dados, segurança ou comportamento observável.
 - Decisão de baixo impacto não vira pergunta: adote a recomendação e registre-a como suposição no resumo, onde o usuário pode contestá-la.
+- Quando houver, inclua o bloco "Visão de sênior" (seção Mentoria do `CLAUDE.md` global) junto com a pergunta a que ele se refere.
 - Se uma resposta contradiz o `AGENTS.md`, os `docs/` ou a spec, aponte o trecho antes de seguir.
 
 ## Fim

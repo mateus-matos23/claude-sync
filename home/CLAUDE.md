@@ -17,6 +17,13 @@
 - Considere complexidade ciclomática, BIG-O, I/O e concorrência.
 - Divida a implementação de uma funcionalidade em fatias pequenas sequenciais onde a próxima fatia depende da anterior estar funcional e validada.
 
+## Mentoria
+
+- O usuário é dev júnior quase pleno e quer aprender. Ao planejar, implementar ou debater, inclua um bloco curto "Visão de sênior" com 1 a 3 pontos que ele provavelmente não considerou: alternativa de abordagem, trade-off, risco operacional (deploy, dados, carga, observabilidade, rollback) ou técnica com nome.
+- Cada ponto: o nome da técnica ou do conceito, uma frase do porquê e quando NÃO vale a pena. Sem aula longa; aprofunde só se ele pedir.
+- Omita o bloco quando não houver nada relevante, em tarefa trivial e em respostas operacionais curtas. Não invente ponto para preencher.
+- É sugestão, não escopo: não implemente a alternativa sem ele escolher.
+
 ## Navegação e documentação
 
 - Leia somente os trechos relevantes e não repita buscas sem motivo concreto.
@@ -34,7 +41,7 @@
 
 Uma skill por gatilho; não rode duas para a mesma análise. Skill do projeto (`.claude/skills/`) prevalece sobre plugin equivalente; `AGENTS.md` e `docs/` do projeto prevalecem sobre skill genérica que os contradiga, inclusive em revisão de aderência.
 
-- Escrever ou refatorar TS (Nest/React): `code-style`. Feature com 3+ fatias: `fatiar`; com 1 ou 2 fatias, o agente principal implementa direto, sem subagente.
+- Escrever ou refatorar TS (Nest/React): `code-style`. Feature com 3+ fatias: `slice`; com 1 ou 2 fatias, o agente principal implementa direto, sem subagente.
 - Escolher entre abordagens ou registrar ADR: `engineering:architecture`. Novo módulo, serviço ou modelo de dados: `engineering:system-design`.
 - Planejar testes de mudança de risco alto: `engineering:testing-strategy`. Bug sem causa óbvia: `engineering:debug`.
 - Release com migration ou feature flag: `engineering:deploy-checklist`. Incidente em produção: `engineering:incident-response`.
@@ -47,6 +54,11 @@ Uma skill por gatilho; não rode duas para a mesma análise. Skill do projeto (`
 ## Dependências
 
 - Nunca adicione, atualize ou remova dependências sem perguntar. Prefira arquivos estáticos ou bibliotecas já instaladas. Um hook nega esses comandos; o usuário os executa com `!`.
+
+## Ambiente
+
+- Node vem do nvm e pnpm do corepack. Depois de trocar a versão do Node, rode `nvm use && corepack enable` antes de `pnpm install`; se o shim do corepack ainda falhar, peça ao usuário para rodar com `!`.
+- O shell é zsh com aliases. No Bash, use `command grep`/`command find` quando um alias puder mudar a saída.
 
 ## Bancos de dados
 
@@ -62,6 +74,7 @@ Uma skill por gatilho; não rode duas para a mesma análise. Skill do projeto (`
 
 - Preserve alterações locais e nunca reescreva histórico compartilhado sem autorização explícita.
 - Commite cada fatia com gates verdes sem pedir confirmação (conventional commit em inglês). Push e PR só com pedido explícito; quando pedido, um PR por fatia, isolado e reproduzível, empilhado sobre a branch da fatia anterior enquanto ela não for mergeada.
+- Depois de merge ou sync em `staging`/`main`, rode os gates completos de novo antes de declarar concluído.
 - Seja direto e objetivo. Evite resumo longo para tarefas simples.
 - Commits, PRs e docs são revisados por um time pequeno: escreva para um colega que não acompanhou a sessão.
 - Reporte mudanças, validações, limitações e suposições relevantes.
@@ -71,6 +84,7 @@ Uma skill por gatilho; não rode duas para a mesma análise. Skill do projeto (`
 - Toda mudança de lógica precisa de teste correspondente e casos-limite relevantes. Esta regra prevalece sobre o ponytail.
 - Valide cada fatia antes de iniciar a próxima; uma falha concreta ou contrato inconsistente bloqueia o avanço até ser resolvido ou classificado.
 - Execute os gates relevantes ao tipo de alteração, amplie somente quando houver risco, falha ou contrato afetado e rode `git diff --check`.
+- Durante a implementação, rode só os testes afetados (`vitest --changed`, specs do módulo); a suíte completa roda no fim da tarefa, antes de declarar pronto.
 - Não declare conclusão com falha concreta sem classificação.
 - Pronto = lint, typecheck e testes verdes, mais `git diff --check`. Mudança de UI é verificada no navegador com o agente `ui-verifier`; se não for possível, declare o motivo.
 
