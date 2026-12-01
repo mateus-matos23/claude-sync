@@ -102,7 +102,8 @@
     "security-guidance@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
     "ponytail@ponytail": true,
-    "context7@anthropic-plugin-directory": true
+    "context7@anthropic-plugin-directory": true,
+    "modern-web-guidance@googlechrome": true
   },
   "extraKnownMarketplaces": {
     "knowledge-work-plugins": {
@@ -116,6 +117,12 @@
         "source": "github",
         "repo": "DietrichGebert/ponytail",
         "ref": "v5.3.2"
+      }
+    },
+    "googlechrome": {
+      "source": {
+        "source": "github",
+        "repo": "GoogleChrome/modern-web-guidance"
       }
     }
   },
