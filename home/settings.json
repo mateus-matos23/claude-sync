@@ -151,5 +151,6 @@
   "theme": "dark",
   "verbose": false,
   "autoContinueAtUsageLimit": true,
-  "autoUpdate": true
+  "autoUpdate": true,
+  "skillListingBudgetFraction": 0.02
 }
