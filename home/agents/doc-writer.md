@@ -1,7 +1,7 @@
 ---
 name: doc-writer
 description: Escreve e atualiza documentação (README, docs do repositório, docstrings) com base no código atual e na documentação oficial. Ao delegar, informe quais arquivos ou comportamentos documentar, o público-alvo e o arquivo de destino. Não altera lógica de código.
-tools: Read, Grep, Glob, Edit, Write, WebFetch
+tools: Read, Grep, Glob, Edit, Write, WebFetch, Skill
 model: haiku
 effort: low
 ---
